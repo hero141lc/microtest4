@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一站式全包装修</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            height: 100%;
+        }
+
+        .container {
+            position: relative;
+            background: url('background.png') no-repeat top center;
+            background-size: 100% auto;
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 1;
+            min-height: 100vh;
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .auth-btn {
+            background: #ff6b35;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .auth-btn:hover {
+            background: #ff8c5a;
+            transform: translateY(-2px);
+        }
+
+        .main-content {
+            text-align: center;
+            color: white;
+            margin-top: 80px;
+        }
+
+        .main-title {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .sub-title {
+            font-size: 24px;
+            margin-bottom: 40px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 10px;
+            width: 400px;
+            max-width: 90%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-tabs {
+            display: flex;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #666;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+
+        .tab.active {
+            color: #ff6b35;
+            border-bottom-color: #ff6b35;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .close-btn:hover {
+            color: #ff6b35;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #ff6b35;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: #ff6b35;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: #ff8c5a;
+        }
+
+        .form-content {
+            display: none;
+        }
+
+        .form-content.active {
+            display: block;
+        }
+
+        .form-section {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            max-width: 600px;
+            width: 90%;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            z-index: 3;
+        }
+
+        .form-section .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-section label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+            font-size: 16px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper .icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+            color: #666;
+        }
+
+        .form-section input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-section input:focus {
+            outline: none;
+            border-color: #ff6b35;
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+        }
+
+        .form-section input.error {
+            border-color: #ff4444;
+        }
+
+        .error-message {
+            color: #ff4444;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .appointment-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .appointment-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.3);
+        }
+
+        .appointment-btn:active {
+            transform: translateY(0);
+        }
+
+        .appointment-btn.loading {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .appointment-btn.loading::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            top: 50%;
+            left: 50%;
+            margin-left: -10px;
+            margin-top: -10px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .success-message {
+            text-align: center;
+            padding: 20px;
+            background: #d4edda;
+            color: #155724;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 32px;
+            }
+
+            .sub-title {
+                font-size: 18px;
+            }
+
+            .modal {
+                width: 90%;
+            }
+
+            .form-section {
+                margin: 40px auto 0;
+                padding: 20px;
+            }
+
+            .form-section input {
+                padding: 12px 12px 12px 40px;
+                font-size: 14px;
+            }
+
+            .appointment-btn {
+                padding: 15px;
+                font-size: 16px;
+            }
+
+            .input-wrapper .icon {
+                font-size: 16px;
+                left: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="overlay"></div>
+        <div class="content">
+            <div class="header">
+                <div class="logo">全包装修</div>
+                <button class="auth-btn" id="authBtn">登录/注册</button>
+            </div>
+            <div class="main-content">
+                <h1 class="main-title">一站式全包装修</h1>
+                <p class="sub-title">旧房改造 · 新房装修</p>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <form id="appointmentForm">
+                <div class="form-group">
+                    <label for="name">请输入您的姓名:</label>
+                    <div class="input-wrapper">
+                        <span class="icon">👤</span>
+                        <input type="text" id="name" placeholder="请输入您的姓名">
+                    </div>
+                    <div class="error-message" id="nameError"></div>
+                </div>
+                <div class="form-group">
+                    <label for="contact">请输入您的联系方式:</label>
+                    <div class="input-wrapper">
+                        <span class="icon">📞</span>
+                        <input type="tel" id="contact" placeholder="请输入您的联系方式">
+                    </div>
+                    <div class="error-message" id="contactError"></div>
+                </div>
+                <button type="submit" class="appointment-btn">预约设计师 免费量房设计</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-tabs">
+                    <div class="tab active" data-tab="login">登录</div>
+                    <div class="tab" data-tab="register">注册</div>
+                </div>
+                <button class="close-btn" id="closeBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form class="form-content active" id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">邮箱</label>
+                        <input type="email" id="loginEmail" placeholder="请输入邮箱">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">密码</label>
+                        <input type="password" id="loginPassword" placeholder="请输入密码">
+                    </div>
+                    <button type="submit" class="submit-btn">登录</button>
+                </form>
+                <form class="form-content" id="registerForm">
+                    <div class="form-group">
+                        <label for="registerName">姓名</label>
+                        <input type="text" id="registerName" placeholder="请输入姓名">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">邮箱</label>
+                        <input type="email" id="registerEmail" placeholder="请输入邮箱">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">密码</label>
+                        <input type="password" id="registerPassword" placeholder="请输入密码">
+                    </div>
+                    <button type="submit" class="submit-btn">注册</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const authBtn = document.getElementById('authBtn');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const closeBtn = document.getElementById('closeBtn');
+        const tabs = document.querySelectorAll('.tab');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const container = document.querySelector('.container');
+
+        function adjustContainerHeight() {
+            const img = new Image();
+            img.onload = function () {
+                const imgWidth = this.width;
+                const imgHeight = this.height;
+                const containerWidth = window.innerWidth;
+                const scale = containerWidth / imgWidth;
+                const containerHeight = imgHeight * scale;
+                container.style.height = containerHeight + 'px';
+            };
+            img.src = 'background.png';
+        }
+
+        window.addEventListener('load', adjustContainerHeight);
+        window.addEventListener('resize', adjustContainerHeight);
+
+        authBtn.addEventListener('click', () => {
+            modalOverlay.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        });
+
+        closeBtn.addEventListener('click', () => {
+            modalOverlay.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) {
+                modalOverlay.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabId = tab.dataset.tab;
+
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                if (tabId === 'login') {
+                    loginForm.classList.add('active');
+                    registerForm.classList.remove('active');
+                } else {
+                    registerForm.classList.add('active');
+                    loginForm.classList.remove('active');
+                }
+            });
+        });
+
+        async function handleAuth(action, formData) {
+            const submitBtn = document.querySelector(`#${action}Form .submit-btn`);
+            submitBtn.classList.add('loading');
+            submitBtn.disabled = true;
+
+            try {
+                const response = await fetch(`http://127.0.0.1:3000/api/auth/${action}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || '操作失败');
+                }
+
+                localStorage.setItem('token', data.token);
+                localStorage.setItem('user', JSON.stringify(data.user));
+
+                modalOverlay.style.display = 'none';
+                document.body.style.overflow = 'auto';
+
+                alert(`${action === 'login' ? '登录' : '注册'}成功！`);
+                authBtn.textContent = data.user.name;
+
+            } catch (error) {
+                alert(error.message);
+            } finally {
+                submitBtn.classList.remove('loading');
+                submitBtn.disabled = false;
+            }
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            await handleAuth('login', { email, password });
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            await handleAuth('register', { name, email, password });
+        });
+
+        const appointmentForm = document.getElementById('appointmentForm');
+        const nameInput = document.getElementById('name');
+        const contactInput = document.getElementById('contact');
+        const nameError = document.getElementById('nameError');
+        const contactError = document.getElementById('contactError');
+        const appointmentBtn = document.querySelector('.appointment-btn');
+
+        function validateName() {
+            const name = nameInput.value.trim();
+            if (!name) {
+                showError(nameInput, nameError, '请输入您的姓名');
+                return false;
+            }
+            hideError(nameInput, nameError);
+            return true;
+        }
+
+        function validateContact() {
+            const contact = contactInput.value.trim();
+            if (!contact) {
+                showError(contactInput, contactError, '请输入您的联系方式');
+                return false;
+            }
+            if (!/^1[3-9]\d{9}$/.test(contact)) {
+                showError(contactInput, contactError, '请输入正确的手机号码');
+                return false;
+            }
+            hideError(contactInput, contactError);
+            return true;
+        }
+
+        function showError(input, errorElement, message) {
+            input.classList.add('error');
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+        }
+
+        function hideError(input, errorElement) {
+            input.classList.remove('error');
+            errorElement.textContent = '';
+            errorElement.style.display = 'none';
+        }
+
+        nameInput.addEventListener('blur', validateName);
+        contactInput.addEventListener('blur', validateContact);
+
+        nameInput.addEventListener('input', () => {
+            if (nameInput.classList.contains('error')) {
+                validateName();
+            }
+        });
+
+        contactInput.addEventListener('input', () => {
+            if (contactInput.classList.contains('error')) {
+                validateContact();
+            }
+        });
+
+        appointmentForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const isNameValid = validateName();
+            const isContactValid = validateContact();
+
+            if (isNameValid && isContactValid) {
+                await submitAppointment();
+            }
+        });
+
+        async function submitAppointment() {
+            appointmentBtn.classList.add('loading');
+            appointmentBtn.disabled = true;
+
+            const name = nameInput.value.trim();
+            const phone = contactInput.value.trim();
+            const userJson = localStorage.getItem('user');
+            const userId = userJson ? JSON.parse(userJson).id : null;
+
+            try {
+                const response = await fetch('http://127.0.0.1:3000/api/appointments', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ name, phone, userId })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || '预约失败');
+                }
+
+                const successMessage = document.createElement('div');
+                successMessage.className = 'success-message';
+                successMessage.textContent = '预约成功！我们将尽快与您联系。';
+                appointmentForm.parentNode.appendChild(successMessage);
+                successMessage.style.display = 'block';
+
+                appointmentForm.reset();
+
+                setTimeout(() => {
+                    successMessage.remove();
+                }, 3000);
+
+            } catch (error) {
+                alert(error.message);
+            } finally {
+                appointmentBtn.classList.remove('loading');
+                appointmentBtn.disabled = false;
+            }
+        }
+
+        window.addEventListener('load', () => {
+            const userJson = localStorage.getItem('user');
+            if (userJson) {
+                const user = JSON.parse(userJson);
+                authBtn.textContent = user.name;
+            }
+        });
+    </script>
+</body>
+
+</html>
